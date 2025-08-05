@@ -1,0 +1,17 @@
+{
+  "name": "solar-media-automation",
+  "version": "1.0.0",
+  "description": "Automated social media post generation for solar companies",
+  "main": "scripts/generate.js",
+  "scripts": {
+    "generate": "node scripts/generate.js",
+    "dev": "node scripts/generate.js --dev"
+  },
+  "dependencies": {
+    "puppeteer": "^21.5.0",
+    "fs-extra": "^11.1.1"
+  },
+  "keywords": ["solar", "social-media", "automation", "facebook"],
+  "author": "Solar Media Automation",
+  "license": "MIT"
+}

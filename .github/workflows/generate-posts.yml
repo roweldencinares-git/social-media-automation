@@ -1,0 +1,57 @@
+name: Generate Solar Social Media Posts
+
+on:
+  push:
+    branches: [ main ]
+    paths: 
+      - 'config.json'
+      - 'templates/**'
+  workflow_dispatch:
+  schedule:
+    # Run every Monday at 9 AM UTC (for weekly post generation)
+    - cron: '0 9 * * 1'
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+        
+    - name: Install dependencies
+      run: npm install
+      
+    - name: Generate social media posts
+      run: npm run generate
+      
+    - name: Upload generated images
+      uses: actions/upload-artifact@v4
+      with:
+        name: social-media-posts-${{ github.run_number }}
+        path: generated/*.png
+        retention-days: 30
+        
+    - name: Commit generated files (optional)
+      if: github.event_name != 'schedule'
+      run: |
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        
+        if [ -n "$(git status --porcelain generated/)" ]; then
+          git add generated/
+          git commit -m "🎨 Auto-generate social media posts
+          
+          🤖 Generated with [Claude Code](https://claude.ai/code)
+          
+          Co-Authored-By: Claude <noreply@anthropic.com>"
+          git push
+        else
+          echo "No changes to commit"
+        fi

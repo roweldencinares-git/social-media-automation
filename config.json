@@ -1,0 +1,37 @@
+{
+  "company": {
+    "name": "SolarTech Solutions",
+    "phone": "(555) 123-SOLAR",
+    "website": "www.solartech.com",
+    "tagline": "Powering Your Future with Clean Energy"
+  },
+  "posts": [
+    {
+      "headline": "Switch to Solar Today!",
+      "primaryMessage": "Save thousands on your electricity bills",
+      "secondaryMessage": "Join over 10,000 happy customers who made the switch to clean, renewable solar energy.",
+      "benefit1": "Save up to 90% on electric bills",
+      "benefit2": "Reduce carbon footprint",
+      "benefit3": "Increase home value by 15%",
+      "ctaText": "Get FREE Quote Today!"
+    },
+    {
+      "headline": "Solar Energy = Smart Investment",
+      "primaryMessage": "Your roof could be making you money",
+      "secondaryMessage": "With federal tax credits and local incentives, solar pays for itself faster than ever.",
+      "benefit1": "30% federal tax credit available",
+      "benefit2": "25-year warranty included",
+      "benefit3": "Start saving from day one",
+      "ctaText": "Calculate Your Savings!"
+    },
+    {
+      "headline": "Clean Energy for a Better Tomorrow",
+      "primaryMessage": "Be part of the renewable energy revolution",
+      "secondaryMessage": "Every solar panel installed helps create a cleaner, healthier planet for future generations.",
+      "benefit1": "Zero emissions power generation",
+      "benefit2": "Energy independence from grid",
+      "benefit3": "Support local green jobs",
+      "ctaText": "Join the Solar Movement!"
+    }
+  ]
+}
